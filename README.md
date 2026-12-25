@@ -2,13 +2,13 @@ SPLIT LAYOUT (T30 division into three independent repositories, siblings of each
 
 | old path (monorepo interactiveMap)                | new location                                   |
 |---------------------------------------------------|------------------------------------------------|
-| CMakeLists.txt, src/, assets/fonts/, data/raw/, packaging/ | src_InteractiveMap (same paths) |
-| tests/                                            | test_InteractiveMap (same path; root CMakeLists.txt builds everything and registers all 6 tests) |
-| README.md, PLAN.md, Equal-Earth-Outline.svg, docs/, data/PROVENANCE.md | doc_InteractiveMap (same paths) |
-| ../Vk_Canvas_Lb_LAW, ../vulkan_font_engine, ../vk_compute (siblings) | ../src_VkCanvasLbLaw, ../src_VulkanFontEngine, ../src_VkCompute (VK_CANVAS_DIR, FONT_ENGINE_DIR, VKC_DIR still override; no submodules, the original had none) |
+| CMakeLists.txt, src/, assets/fonts/, data/raw/, packaging/ | src-interactive-map (same paths) |
+| tests/                                            | test-interactive-map (same path; root CMakeLists.txt builds everything and registers all 6 tests) |
+| README.md, PLAN.md, Equal-Earth-Outline.svg, docs/, data/PROVENANCE.md | doc-interactive-map (same paths) |
+| ../Vk_Canvas_Lb_LAW, ../vulkan_font_engine, ../vk_compute (siblings) | ../src-vulkan-canvas-engine, ../src-vulkan-font-engine, ../src-vulkan-compute-engine (VK_CANVAS_DIR, FONT_ENGINE_DIR, VKC_DIR still override; no submodules, the original had none) |
 
 Pinned map data (data/raw: Natural Earth geojson + 29 World Bank json, 2.4 MB) stays in src_ because the app reads it at run time; nothing is downloaded and no tiles exist.
-Build and test: `cmake -S test_InteractiveMap -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug && cmake --build build && ctest --test-dir build`.
+Build and test: `cmake -S test-interactive-map -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug && cmake --build build && ctest --test-dir build`.
 The rest of this file is the original text (it still names the old paths).
 
 # Equal Earth Atlas
