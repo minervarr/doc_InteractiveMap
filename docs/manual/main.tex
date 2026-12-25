@@ -1,0 +1,27 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+\title{Equal Earth Atlas Manual}
+\author{The interactiveMap Project}
+\affiliation{minervarr}
+\documenttype{Software Manual}
+\submissionnote{Framework migration release}
+\duedate{2026-12-19}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Equal Earth Atlas is a native desktop world map. Every country is drawn at its true relative area in the Equal Earth projection \parencite{savric2019}. Clicking a country shows 29 indicators from the World Bank; clicking a second one with Ctrl held compares the two. The program needs no web view, no server and no network. This manual explains what the program does, how to install it from a package without any technical knowledge, how to use it, how the code is organized, how it is built and tested, and what changed in the 2026-12-19 migration to the refactored Vk Canvas framework.
+\end{abstract}
+\tableofcontents
+
+\include{chapters/01-overview}
+\include{chapters/02-usage}
+\include{chapters/03-architecture}
+\include{chapters/04-development}
+\include{chapters/05-changelog}
+
+\printreferences
+\end{document}

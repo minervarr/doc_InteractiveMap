@@ -1,0 +1,30 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Building and Testing}\label{ch:development}
+\section{Building}
+\begin{verbatim}
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+./build/interactive_map
+\end{verbatim}
+The framework checkouts must exist first (see \texttt{README.md}). The shader compiler \texttt{slangc} must be installed.
+
+\section{Tests}
+\texttt{ctest --test-dir build} runs six tests. \texttt{core\_cpu\_test} needs no graphics: it checks the projection (origin, world extent, symmetry, equal area), camera zoom and pan limits, number formatting, the JSON reader, loading of the pinned geometry (177 countries, 289 rings) and hit testing, including Lesotho inside South Africa's hole. The five headless probes (\texttt{m1} to \texttt{m4} and \texttt{text\_probe}) render through Vulkan and check pixels; they report as skipped when no headless Vulkan surface exists.
+
+\section{Frame Time}
+\texttt{interactive\_map --headless --bench 20} measures frames of the full window; adding \texttt{--bench-move} changes the view on every frame. The bench waits for the graphics card to finish before it stops the clock.
+\begin{table}[ht]
+\caption{Frame Time on the Development Machine, 1280 by 800 Pixels}\label{tab:frames}
+\begin{tabular}{lr}
+\hline
+Case & Milliseconds per frame \\
+\hline
+Unchanged view (Intel UHD) & 2 \\
+View changes every frame (Intel UHD) & 56 \\
+\hline
+\end{tabular}
+\end{table}
+The program chooses the first graphics device in the driver's order, which on this laptop is the integrated Intel chip; the framework leaves a switch to the discrete card to the user. A forced run on the discrete NVIDIA card was not possible: headless surfaces need the Mesa driver, and the windowed program did not start with the NVIDIA driver alone within six seconds. A moving frame of 56 ms is below 20 frames per second, which is acceptable for browsing because frames exist only while the user is moving the map.
+
+\section{Packaging}
+\texttt{packaging/arch/PKGBUILD} builds from the local tree, including the ignored framework checkouts, and installs the program under \texttt{/usr/lib/equal-earth-atlas} with a launcher in \texttt{/usr/bin} and a menu entry.

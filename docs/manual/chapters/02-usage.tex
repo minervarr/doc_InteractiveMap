@@ -1,0 +1,26 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Using the Atlas}\label{ch:usage}
+\section{Controls}
+\begin{description}
+  \item[Click a country] Select it as country A (amber). The side panel lists its indicators.
+  \item[Ctrl and click] Select a second country B (blue) to compare. Ctrl and click on A or B removes it.
+  \item[Click the ocean] Clears the selection.
+  \item[Hover] Outlines the country under the pointer and shows its name.
+  \item[Mouse wheel] Zooms about the pointer, from 1 to 40 times. Over the panel, the wheel scrolls the indicator table instead.
+  \item[Drag] Moves the map.
+  \item[R] Resets zoom and position.
+  \item[Ctrl and C] Copies a command line that reopens the program with the current selection.
+  \item[Esc] Quits.
+\end{description}
+
+\section{Reading the Panel}
+Each value carries the year it was observed. A dash means the World Bank has no value; it is never a zero. Seven territories have no World Bank series at all and show population and economic output from Natural Earth, marked with an asterisk. The area shown is the area of the shape that Natural Earth draws, which attaches overseas territories to the sovereign state.
+
+\section{Starting With a Selection}
+\begin{verbatim}
+equal-earth-atlas --select FRA,DEU
+\end{verbatim}
+opens the map with France and Germany already compared.
+
+\section{When the Window Is Idle}
+The map is drawn only when something changes. While the window is untouched the program sleeps and uses no processor time and no graphics work, which saves battery on a laptop.

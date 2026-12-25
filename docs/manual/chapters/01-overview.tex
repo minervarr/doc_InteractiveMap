@@ -1,0 +1,19 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Overview}\label{ch:overview}
+\section{What the Program Is}
+Equal Earth Atlas draws the countries of the world in the Equal Earth projection \parencite{savric2019}. The projection keeps areas true, so Russia and Brazil are drawn in their real proportion to Greenland and India. Geometry comes from Natural Earth \parencite{naturalearth} and the 29 indicators per country from the World Bank \parencite{worldbank}. All data is stored inside the program; nothing is downloaded when it runs. Where each file came from is recorded in \texttt{data/PROVENANCE.md}.
+
+\section{Installing}
+On Arch Linux the program is installed from a package, so there is nothing to compile and no command needs administrator knowledge beyond installing the file.
+\begin{enumerate}
+  \item Open the folder \texttt{packaging/arch} of the project and run \texttt{makepkg -f}. It produces a file named \texttt{equal-earth-atlas-1.0-1-x86\_64.pkg.tar.zst}.
+  \item Install that file with your package installer (or \texttt{pacman -U} on the file).
+  \item Start \emph{Equal Earth Atlas} from the application menu.
+\end{enumerate}
+The package brings its own shaders, font and data. It needs a graphics driver with Vulkan support and a Wayland desktop session; both are normal on a current Linux desktop.
+
+\section{Requirements}
+\begin{itemize}
+  \item A Wayland session (X11 is not supported).
+  \item A Vulkan capable graphics driver. Integrated graphics are enough for browsing; see Chapter~\ref{ch:development} for measured frame times.
+\end{itemize}

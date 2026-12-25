@@ -1,0 +1,12 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Changelog}\label{ch:changelog}
+\section{2026-12-19}
+Migration to the refactored framework.
+\begin{itemize}
+  \item The framework is now \texttt{libs\_minervarr/vk\_canvas} at commit \texttt{e7bb0a0} and the font engine its own checkout \texttt{libs\_minervarr/vulkan\_font\_engine} at \texttt{c7e514a}. The old \texttt{App\_shell} and \texttt{Vk\_Canvas\_Lb\_LAW} clones moved to \texttt{libs\_minervarr/\_old/}, untouched.
+  \item CMake links \texttt{vk\_canvas\_engine} and \texttt{vk\_canvas\_text} instead of the deprecated \texttt{vk\_canvas\_core}; tiling and coverage are compiled as compute shaders from the framework, and only the \texttt{msdf} shaders come from the font engine.
+  \item Text goes through \texttt{TextCanvas::of(canvas)}; \texttt{initMsdf} became \texttt{vce::uploadTextAtlas}; the font is opened through the \texttt{VfeAssets} wrapper; the deprecated canvas constructor argument was dropped.
+  \item Fills are one \texttt{fillPolygons} call per country (the new framework gives each call its own winding group); this fixed the hole test of the first probe.
+  \item The window loop renders on demand (frame scheduler, blocking poll). Idle cost is zero.
+  \item New \texttt{core\_cpu\_test}, CTest registration of all probes, \texttt{--bench-move}, an Arch package and this manual.
+\end{itemize}

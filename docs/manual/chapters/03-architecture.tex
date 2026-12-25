@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Architecture}\label{ch:architecture}
+\section{Source Files}
+\begin{description}
+  \item[\texttt{src/main.cc}] Argument parsing, the Wayland and headless hosts, input handling and frame assembly.
+  \item[\texttt{src/app.cc}] Camera, projection of the world to the screen, hit testing and the fill and border draw calls.
+  \item[\texttt{src/world.cc}] GeoJSON to countries, polygons and rings, and polygon area.
+  \item[\texttt{src/data.cc}] World Bank files to a per-country table, with Natural Earth fall backs.
+  \item[\texttt{src/indicators.cc}, \texttt{src/format.cc}] The 29 series and one place for number formatting.
+  \item[\texttt{src/ui.cc}] The side panel and the hover tooltip.
+  \item[\texttt{src/json.cc}, \texttt{src/geo.hh}] A small JSON reader and the Equal Earth forward projection.
+\end{description}
+
+\section{Framework}
+The program uses the Vk Canvas framework (\texttt{vk\_canvas\_engine} for shapes and the GPU, \texttt{vk\_canvas\_text} for text, \texttt{vk\_canvas\_wayland} for the window) and the separate font engine. Both live as plain checkouts under \texttt{libs\_minervarr/}, ignored by git, because this repository has no remote and so real submodules would have nothing to point to. The \texttt{README.md} gives the exact commands and the two pinned commits.
+
+\section{Drawing}
+Countries are filled by the framework's winding rasterizer. All rings of one country, holes included, go into one \texttt{fillPolygons} call, because each call is its own winding group; a hole such as the one South Africa has around Lesotho therefore stays empty. Borders and the panel go to the front shape layer. Text uses the Sharp path: a raster font baked once for the sizes the panel needs, then one textured quad per glyph.
+
+\section{Render on Demand}
+The window loop blocks in the Wayland poll with no timeout. A frame is requested by input, by a resize, or when a text size had to be baked while drawing; the toast that confirms a copy wakes the loop exactly when it expires. Panning and zooming are applied directly by the event handlers, so each input event costs one frame and nothing keeps redrawing between events.
